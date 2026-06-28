@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Face Recognition System</h1>
+            <p class="subtitle">Real-time face detection and recognition</p>
+        </header>
+
+        <div class="main-content">
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="overlay"></canvas>
+                    <div id="loading" class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading face recognition models...</p>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary" disabled>Start Camera</button>
+                    <button id="stopBtn" class="btn btn-secondary" disabled>Stop Camera</button>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="panel">
+                    <h2>Status</h2>
+                    <div class="status-item">
+                        <span class="label">Models:</span>
+                        <span id="modelStatus" class="value">Loading...</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Camera:</span>
+                        <span id="cameraStatus" class="value">Inactive</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Faces Detected:</span>
+                        <span id="faceCount" class="value">0</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Register New Face</h2>
+                    <div class="form-group">
+                        <label for="personName">Person Name:</label>
+                        <input type="text" id="personName" placeholder="Enter name" />
+                    </div>
+                    <button id="registerBtn" class="btn btn-success" disabled>Capture & Register</button>
+                    <div id="registrationStatus" class="status-message"></div>
+                </div>
+
+                <div class="panel">
+                    <h2>Registered Faces</h2>
+                    <div id="registeredFaces" class="registered-list">
+                        <p class="empty-message">No faces registered yet</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Detection Log</h2>
+                    <div id="detectionLog" class="log-container">
+                        <p class="empty-message">No detections yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
