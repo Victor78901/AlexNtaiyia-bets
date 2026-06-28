@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlexNtaiyia Bets</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">AlexNtaiyia Bets</h1>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#sports">Sports</a>
+                <a href="#live">Live</a>
+                <a href="#account">Account</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Welcome to AlexNtaiyia Bets</h2>
+                <p>Your premier destination for sports betting</p>
+                <button class="cta-button">Start Betting Now</button>
+            </div>
+        </section>
+
+        <section class="featured-matches" id="sports">
+            <div class="container">
+                <h2>Featured Matches</h2>
+                <div class="matches-grid">
+                    <div class="match-card">
+                        <div class="match-header">
+                            <span class="league">Premier League</span>
+                            <span class="live-indicator">LIVE</span>
+                        </div>
+                        <div class="match-teams">
+                            <div class="team">
+                                <span class="team-name">Manchester United</span>
+                                <span class="odds">2.50</span>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team">
+                                <span class="team-name">Liverpool</span>
+                                <span class="odds">1.80</span>
+                            </div>
+                        </div>
+                        <button class="bet-button">Place Bet</button>
+                    </div>
+
+                    <div class="match-card">
+                        <div class="match-header">
+                            <span class="league">La Liga</span>
+                            <span class="time">Today 20:00</span>
+                        </div>
+                        <div class="match-teams">
+                            <div class="team">
+                                <span class="team-name">Real Madrid</span>
+                                <span class="odds">1.65</span>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team">
+                                <span class="team-name">Barcelona</span>
+                                <span class="odds">2.20</span>
+                            </div>
+                        </div>
+                        <button class="bet-button">Place Bet</button>
+                    </div>
+
+                    <div class="match-card">
+                        <div class="match-header">
+                            <span class="league">NBA</span>
+                            <span class="time">Tomorrow 19:30</span>
+                        </div>
+                        <div class="match-teams">
+                            <div class="team">
+                                <span class="team-name">Lakers</span>
+                                <span class="odds">2.10</span>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team">
+                                <span class="team-name">Warriors</span>
+                                <span class="odds">1.75</span>
+                            </div>
+                        </div>
+                        <button class="bet-button">Place Bet</button>
+                    </div>
+
+                    <div class="match-card">
+                        <div class="match-header">
+                            <span class="league">Serie A</span>
+                            <span class="time">Today 18:00</span>
+                        </div>
+                        <div class="match-teams">
+                            <div class="team">
+                                <span class="team-name">Juventus</span>
+                                <span class="odds">2.40</span>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team">
+                                <span class="team-name">AC Milan</span>
+                                <span class="odds">1.70</span>
+                            </div>
+                        </div>
+                        <button class="bet-button">Place Bet</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose Us</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <h3>⚡ Fast Payouts</h3>
+                        <p>Quick and secure withdrawals</p>
+                    </div>
+                    <div class="feature">
+                        <h3>🔒 Secure</h3>
+                        <p>Your data is protected</p>
+                    </div>
+                    <div class="feature">
+                        <h3>📱 Mobile Friendly</h3>
+                        <p>Bet on the go</p>
+                    </div>
+                    <div class="feature">
+                        <h3>🎁 Bonuses</h3>
+                        <p>Great promotions available</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bet Slip -->
+    <div class="bet-slip" id="betSlip">
+        <div class="bet-slip-header">
+            <h3>Bet Slip</h3>
+            <button class="close-button" onclick="toggleBetSlip()">&times;</button>
+        </div>
+        <div class="bet-slip-content" id="betSlipContent">
+            <p style="text-align: center; color: #666; padding: 2rem;">No bets in slip</p>
+        </div>
+        <div class="bet-slip-footer">
+            <div class="total-stake">
+                <span>Total Stake:</span>
+                <span id="totalStake">$0.00</span>
+            </div>
+            <div class="potential-return">
+                <span>Potential Return:</span>
+                <span id="potentialReturn">$0.00</span>
+            </div>
+            <button class="place-bets-button" id="placeBets" disabled>Place Bets</button>
+        </div>
+    </div>
+
+    <!-- Bet Slip Toggle Button -->
+    <button class="bet-slip-toggle" id="betSlipToggle">
+        Bet Slip <span class="bet-count" id="betCount">0</span>
+    </button>
+
+    <!-- Bet Modal -->
+    <div class="modal" id="betModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalLeague">League</h3>
+                <button class="close-button">&times;</button>
+            </div>
+            <h4 id="modalMatch">Match</h4>
+            
+            <div class="bet-options">
+                <div class="bet-option">
+                    <span class="bet-option-team">Team 1</span>
+                    <span class="bet-option-odds">0.00</span>
+                </div>
+                <div class="bet-option">
+                    <span class="bet-option-team">Draw</span>
+                    <span class="bet-option-odds">0.00</span>
+                </div>
+                <div class="bet-option">
+                    <span class="bet-option-team">Team 2</span>
+                    <span class="bet-option-odds">0.00</span>
+                </div>
+            </div>
+
+            <input type="number" class="stake-input" id="stakeInput" placeholder="Enter stake amount ($)" min="1" step="0.01">
+            
+            <div class="potential-win" id="potentialWin"></div>
+
+            <button class="confirm-bet-button" id="confirmBet">Add to Bet Slip</button>
+        </div>
+    </div>
+
+    <!-- Account Section -->
+    <section id="account">
+        <div class="container">
+            <div class="account-dashboard">
+                <h2>My Account</h2>
+                <div class="balance-card">
+                    <h3>Account Balance</h3>
+                    <div class="balance-amount" id="balance">$1000.00</div>
+                </div>
+                <div class="bet-history">
+                    <h3>Recent Bets</h3>
+                    <div id="betHistoryList">
+                        <p style="text-align: center; color: #666; padding: 1rem;">No betting history yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 AlexNtaiyia Bets. All rights reserved.</p>
+            <p class="disclaimer">Please gamble responsibly. Must be 18+ to participate.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
